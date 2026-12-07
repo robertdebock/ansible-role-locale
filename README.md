@@ -45,6 +45,11 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 ---
 # defaults file for locale
 
+# Hint: depending on its configuration, SSH sends locale variables (LANG, LC_*) from the machine you connect from to the
+# machine you connect to. When you log in to a remote host over SSH it may therefore appear to use your own locale, even
+# though this role set the locale correctly. Check the locale with a login that does not forward it (for example a console
+# or VNC login, or switch to another user) before concluding that the role did not work.
+
 # Set one locale from the output of the shell command `locale -a`.
 # A few common locales: en_US.UTF-8, nl_NL.utf8, C.utf8, POSIX
 
