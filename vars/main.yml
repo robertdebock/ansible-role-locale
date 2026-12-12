@@ -14,6 +14,9 @@ _locale_requirements:
   Fedora:
     - langpacks-en
     - util-linux
+  RedHat:
+    - langpacks-en
+    - util-linux
   Suse:
     - timezone
 

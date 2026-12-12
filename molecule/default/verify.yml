@@ -16,3 +16,15 @@
       register: locale_test_one
       failed_when:
         - locale_test_one is changed
+
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+      when:
+        - ansible_facts['os_family'] == 'RedHat'
+
+    - name: Check that the language pack is installed
+      ansible.builtin.assert:
+        that:
+          - "'langpacks-en' in ansible_facts['packages']"
+      when:
+        - ansible_facts['os_family'] == 'RedHat'
